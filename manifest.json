@@ -1,0 +1,21 @@
+{
+  "name": "Comedor Escolar · CEIP Plurilingüe de Monforte de Lemos",
+  "short_name": "Comedor CEIP",
+  "description": "Menú do comedor escolar do CEIP Plurilingüe de Monforte de Lemos",
+  "lang": "gl",
+  "id": "/menucomedor/",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f8fd",
+  "theme_color": "#007bc4",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Raciones HC", "short_name": "Raciones HC", "url": "hidratos/", "icons": [{ "src": "hidratos/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
