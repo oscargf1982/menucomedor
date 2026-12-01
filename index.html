@@ -1290,7 +1290,7 @@ function imprimirMes() {
       if(!day){
         rows+='<td style="background:#f8fbfe;border:1px solid #dde8f0;height:10px"></td>';
       } else if(day.nonlec){
-        rows+='<td style="background:#f0f6fb;border:1px solid #dde8f0;padding:5px 6px;vertical-align:top"><b style="font-size:13pt;color:#007bc4">'+day.n+'</b><br><span style="font-size:8pt;color:#5a8aaa;font-style:italic">'+(day.label||'')+'</span></td>';
+        rows+='<td style="background:#f0f6fb;border:1px solid #dde8f0;padding:3px 4px;vertical-align:top"><b style="font-size:13pt;color:#007bc4">'+day.n+'</b><br><span style="font-size:8pt;color:#5a8aaa;font-style:italic">'+(day.label||'')+'</span></td>';
       } else {
         var p=day.p||[]; var pri=p[0]||{}; var seg=p[1]||{}; var pos=p[2]||{};
         // Alérxenos que colorean en vermello
@@ -1307,11 +1307,11 @@ function imprimirMes() {
           var hasAtun = nome.indexOf('at\xfan') >= 0 || nome.indexOf('atun') >= 0;
           return (hasAlx || hasAtun) ? 'border-left:4px solid #dc2626;' : '';
         }
-        rows+='<td style="border:1px solid #dde8f0;padding:5px 6px;vertical-align:top">';
-        rows+='<b style="font-size:13pt;color:#007bc4;display:block;margin-bottom:3px">'+day.n+'</b>';
-        rows+='<span style="display:block;background:#deedf7;padding:3px 5px;font-size:10pt;font-weight:600;color:#002b4a;margin-bottom:2px;'+alertStyle(pri)+'">'+( pri.t||'')+' '+dots(pri.a)+'</span>';
-        rows+='<span style="display:block;background:#c5dfee;padding:3px 5px;font-size:10pt;font-weight:600;color:#002b4a;margin-bottom:2px;'+alertStyle(seg)+'">'+(seg.t||'')+' '+dots(seg.a)+'</span>';
-        rows+='<span style="display:block;border:1px solid #c5dfee;padding:3px 5px;font-size:9pt;color:#5a7a9a;font-style:italic;'+alertStyle(pos)+'">'+(pos.t||'')+' '+dots(pos.a)+'</span>';
+        rows+='<td style="border:1px solid #dde8f0;padding:3px 4px;vertical-align:top">';
+        rows+='<b style="font-size:11pt;color:#007bc4;display:block;margin-bottom:1px">'+day.n+'</b>';
+        rows+='<span style="display:block;background:#deedf7;padding:2px 4px;line-height:1.15;font-size:12pt;font-weight:700;color:#002b4a;margin-bottom:2px;'+alertStyle(pri)+'">'+( pri.t||'')+' '+dots(pri.a)+'</span>';
+        rows+='<span style="display:block;background:#c5dfee;padding:2px 4px;line-height:1.15;font-size:12pt;font-weight:700;color:#002b4a;margin-bottom:2px;'+alertStyle(seg)+'">'+(seg.t||'')+' '+dots(seg.a)+'</span>';
+        rows+='<span style="display:block;border:1px solid #c5dfee;padding:2px 4px;line-height:1.15;font-size:11pt;font-weight:700;color:#5a7a9a;font-style:italic;'+alertStyle(pos)+'">'+(pos.t||'')+' '+dots(pos.a)+'</span>';
         rows+='</td>';
       }
     });
@@ -1327,10 +1327,10 @@ function imprimirMes() {
     +'</style></head><body>'
     +'<div style="font-size:7.5pt;color:#5a8aaa;margin-bottom:4px">CEIP Pluriling\xfce de Monforte de Lemos \xb7 Comedor Escolar \xb7 '+mesNome+' \xb7 Curso 2026-2027</div>'
     +'<div style="display:flex;align-items:center;gap:12px;border-bottom:3px solid #007bc4;margin-bottom:6px;padding-bottom:4px">'
-    +'<span style="font-size:26pt;font-weight:800;color:#007bc4">'+(m.emoji||'')+' '+m.nome+'</span>'
+    +'<span style="font-size:20pt;font-weight:800;color:#007bc4">'+(m.emoji||'')+' '+m.nome+'</span>'
     +'<span style="font-size:9pt;color:#5a8aaa">Curso 2026-2027</span></div>'
     +'<table><thead><tr style="-webkit-print-color-adjust:exact;print-color-adjust:exact">'
-    +['LUNS','MARTES','M\xc9RCORES','XOVES','VENRES'].map(function(d){ return '<th style="background:#007bc4;color:white;font-size:11pt;font-weight:700;padding:6px 4px;text-align:center">'+d+'</th>'; }).join('')
+    +['LUNS','MARTES','M\xc9RCORES','XOVES','VENRES'].map(function(d){ return '<th style="background:#007bc4;color:white;font-size:11pt;font-weight:700;padding:4px 4px;text-align:center">'+d+'</th>'; }).join('')
     +'</tr></thead><tbody>'+rows+'</tbody></table>'
     +'<div style="margin-top:5px;padding-top:4px;border-top:1px solid #c5dde8">'+legend+'</div>'
     +'<div style="margin-top:3px;font-size:7pt;color:#888">Men\xfas adaptados ao Real Decreto 315/2025, do 15 de abril (BOE n\xfam. 92)</div>'
