@@ -1,7 +1,7 @@
 // Service worker - Menú do comedor (raíz do sitio)
 // Sube o número de versión para forzar a actualización da caché.
 // A calculadora /hidratos/ ten o seu propio service worker.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'comedor-' + VERSION;
 
 const PRECACHE = [

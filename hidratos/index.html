@@ -1054,5 +1054,67 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   });
 }
 </script>
+<!-- ══ ADMIN (oculta los botones de imprimir a quien no es administrador) ══ -->
+<style>
+body:not(.is-admin) .print-btn, body:not(.is-admin) [data-print] { display: none !important; }
+#adminBtn { position: fixed; top: 8px; right: 8px; z-index: 10000; background: rgba(255,255,255,.92); color: #334155; border: 1px solid #cbd5e1; border-radius: 999px; padding: 4px 10px; font: 600 12px/1.4 system-ui, sans-serif; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+#adminBtn:hover { background: #fff; }
+body.is-admin #adminBtn { background: #059669; color: #fff; border-color: #059669; }
+#adminDlg { position: fixed; inset: 0; z-index: 10001; background: rgba(15,23,42,.45); display: none; align-items: center; justify-content: center; padding: 16px; }
+#adminDlg.open { display: flex; }
+#adminDlg form { background: #fff; color: #0f172a; border-radius: 10px; padding: 18px; width: 100%; max-width: 300px; font: 14px/1.4 system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+#adminDlg h2 { margin: 0 0 10px; font-size: 16px; }
+#adminDlg input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+#adminDlg .err { color: #b91c1c; min-height: 1.2em; margin: 6px 0; font-size: 13px; }
+#adminDlg .acts { display: flex; gap: 8px; justify-content: flex-end; }
+#adminDlg button { padding: 7px 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; font: inherit; cursor: pointer; }
+#adminDlg button[type=submit] { background: #007bc4; border-color: #007bc4; color: #fff; }
+@media print { #adminBtn, #adminDlg { display: none !important; } }
+</style>
+<button id="adminBtn" type="button" title="Acceso de administrador">🔒 Admin</button>
+<div id="adminDlg" role="dialog" aria-modal="true" aria-labelledby="adminTit">
+  <form id="adminForm">
+    <h2 id="adminTit">Acceso de administrador</h2>
+    <input type="password" id="adminPass" placeholder="Contraseña" autocomplete="current-password" aria-label="Contraseña">
+    <div class="err" id="adminErr" role="status"></div>
+    <div class="acts"><button type="button" id="adminCancel">Cancelar</button><button type="submit">Entrar</button></div>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY = 'menucomedor-admin';
+  var HASH = '266b7f4658a4ce4bc1eb3e0ab46ce872a1d179507beb31094cc63f4d0b315f70';
+  var btn = document.getElementById('adminBtn'), dlg = document.getElementById('adminDlg');
+  var pass = document.getElementById('adminPass'), err = document.getElementById('adminErr');
+  function get(){ try { return localStorage.getItem(KEY); } catch(e) { return null; } }
+  function set(v){ try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch(e) {} }
+  function apply(){
+    var on = get() === HASH;
+    document.body.classList.toggle('is-admin', on);
+    btn.textContent = on ? '🔓 Admin · Salir' : '🔒 Admin';
+    btn.title = on ? 'Cerrar la sesión de administrador' : 'Acceso de administrador';
+  }
+  function close(){ dlg.classList.remove('open'); pass.value = ''; err.textContent = ''; }
+  async function sha256(t){
+    var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return Array.from(new Uint8Array(b)).map(function(x){ return x.toString(16).padStart(2,'0'); }).join('');
+  }
+  btn.addEventListener('click', function(){
+    if (get() === HASH) { set(null); apply(); return; }
+    dlg.classList.add('open'); setTimeout(function(){ pass.focus(); }, 30);
+  });
+  document.getElementById('adminCancel').addEventListener('click', close);
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && dlg.classList.contains('open')) close(); });
+  document.getElementById('adminForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var h = await sha256(pass.value.trim());
+    if (h === HASH) { set(h); apply(); close(); }
+    else { err.textContent = 'Contraseña incorrecta.'; pass.select(); }
+  });
+  window.addEventListener('storage', function(e){ if (e.key === KEY) apply(); });
+  apply();
+})();
+</script>
 </body>
 </html>

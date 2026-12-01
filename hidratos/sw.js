@@ -1,6 +1,6 @@
 // Service worker - Raciones HC Comedor
 // Sube el número de versión cuando quieras forzar la actualización de la caché.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'hidratos-' + VERSION;
 
 const PRECACHE = [
